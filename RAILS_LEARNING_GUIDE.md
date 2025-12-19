@@ -300,9 +300,9 @@ end
 
 ---
 
-## 🔄 Models & Active Record (In Progress)
+## ✅ Models & Active Record
 
-### What You're Learning Now
+### What You Mastered
 **Models** are the "M" in MVC and handle:
 - **Database interaction** - Save, find, update, delete records
 - **Business logic** - Rules about your data
@@ -312,25 +312,54 @@ end
 **Active Record** is Rails' ORM (Object-Relational Mapping) that makes database work feel like Ruby objects.
 
 ### Your First Model: Post
-**Command you'll run:**
+**Command you used:**
 ```bash
 rails generate model Post title:string content:text published:boolean
 ```
 
-**What this creates:**
+**What this created:**
 - `app/models/post.rb` - The Post model class
 - `db/migrate/xxx_create_posts.rb` - Database migration
-- `posts` table with: title, content, published columns
+- `posts` table with: title, content, published, created_at, updated_at columns
 
-### Migration Command
+### Migration You Ran
 ```bash
-rails db:migrate  # Creates the actual database table
+rails db:migrate  # Created the actual database table
 ```
 
-### Rails Console Exploration
-```bash
-rails console  # Interactive Ruby session with Rails loaded
+### Active Record Operations You Mastered
+
+#### Model Structure
+```ruby
+Post(id: integer, title: string, content: text, published: boolean, created_at: datetime, updated_at: datetime)
 ```
+
+#### Creating Records
+```ruby
+# Method 1: new + save
+post = Post.new(title: "My First Rails Post", content: "Learning Rails!", published: true)
+post.save
+
+# Method 2: create (new + save in one step)
+Post.create(title: "Learning Active Record", content: "Models are awesome!", published: true)
+Post.create(title: "Draft Post", content: "This is a draft", published: false)
+```
+
+#### Querying Records
+```ruby
+Post.all                    # Get all posts
+Post.count                  # Count posts
+Post.find(1)               # Find by ID
+Post.where(published: true) # Find published posts
+Post.where(published: false)# Find draft posts
+```
+
+### Key Concepts You Learned
+- **Automatic timestamps** - Rails adds `created_at` and `updated_at`
+- **Primary keys** - Rails auto-generates `id` column
+- **SQL generation** - Active Record converts Ruby to SQL
+- **Object-Relational Mapping** - Database tables become Ruby classes
+- **Method chaining** - Combine queries like `Post.where(...).count`
 
 ---
 
@@ -358,9 +387,10 @@ rails console  # Interactive Ruby session with Rails loaded
 3. ✅ Rails Philosophy & MVC Architecture
 4. ✅ First Rails Application (`my_blog`)
 5. ✅ Controllers, Views & Routing (with custom home page!)
-6. 🔄 **Models & Active Record** (Currently Learning)
+6. ✅ **Models & Active Record** (Database mastery!)
+7. 🔄 **Displaying Database Data on Web Pages** (Currently Learning)
 
-**Current Status:** Learning database interaction with Active Record!
+**Current Status:** Connecting your database records to web pages!
 
 **What You Can Build Right Now:**
 - Multi-page Rails applications
