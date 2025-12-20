@@ -711,6 +711,119 @@ DELETE  /posts/:id           posts#destroy       Delete post
 
 ---
 
+## ✅ Active Record Associations
+
+### What You Mastered
+
+**Associations** connect related data in your database. You learned the fundamental relationship patterns that power real-world applications.
+
+### User-Post Relationship You Built
+
+#### 1. Models with Associations
+```ruby
+# app/models/user.rb
+class User < ApplicationRecord
+  has_many :posts, dependent: :destroy
+
+  validates :name, presence: true
+  validates :email, presence: true, uniqueness: true
+end
+
+# app/models/post.rb
+class Post < ApplicationRecord
+  belongs_to :user, optional: true
+end
+```
+
+#### 2. Database Migration You Created
+```ruby
+# Migration: AddUserToPosts
+class AddUserToPosts < ActiveRecord::Migration[8.1]
+  def change
+    add_reference :posts, :user, null: true, foreign_key: true
+  end
+end
+```
+
+**Result:** Posts table now has `user_id` column linking to Users table.
+
+#### 3. Association Methods You Used
+```ruby
+# In Rails Console - Creating relationships
+john = User.create(name: "John Doe", email: "john@example.com")
+jane = User.create(name: "Jane Smith", email: "jane@example.com")
+
+# Assign users to posts
+Post.first.update(user: john)
+Post.second.update(user: jane)
+
+# Query relationships
+john.posts                    # All posts by John
+Post.first.user              # Who wrote the first post?
+User.first.posts.count       # How many posts does first user have?
+```
+
+#### 4. Views Updated with Author Information
+```erb
+<!-- Posts Index - Shows authors -->
+<p><em>By <%= post.user.name %> on <%= post.created_at.strftime("%B %d, %Y") %></em></p>
+
+<!-- Post Show - Shows author -->
+<p><em>By <%= @post.user.name %> on <%= @post.created_at.strftime("%B %d, %Y at %I:%M %p") %></em></p>
+```
+
+#### 5. Controller Updated for User Assignment
+```ruby
+def create
+  @post = Post.new(post_params)
+  @post.user = User.first if User.any?  # Auto-assign to first user
+
+  if @post.save
+    redirect_to @post, notice: 'Post was successfully created!'
+  else
+    render :new
+  end
+end
+```
+
+### Key Association Concepts You Learned
+
+#### `has_many` Association
+- **One user** can have **many posts**
+- `user.posts` returns all posts by that user
+- `dependent: :destroy` deletes posts when user is deleted
+
+#### `belongs_to` Association
+- **Each post** belongs to **one user**
+- `post.user` returns the author of that post
+- `optional: true` allows posts without users (for migration safety)
+
+#### Foreign Keys & References
+- `user_id` column in posts table stores the relationship
+- Database foreign key constraint ensures data integrity
+- `add_reference` migration helper sets up the relationship
+
+#### Safe Migrations with Existing Data
+- **Problem:** Adding `null: false` to existing records fails
+- **Solution:** Use `null: true` initially, populate data, then enforce if needed
+- **Migration strategy:** Always consider existing data when adding constraints
+
+### Real-World Applications
+You can now build:
+- **Multi-author blogs** (users write posts)
+- **E-commerce sites** (users have orders, orders have items)
+- **Social media** (users have posts, posts have comments)
+- **Project management** (users have projects, projects have tasks)
+
+### Your Working Blog Features
+- ✅ **Posts show author names** on index and show pages
+- ✅ **New posts automatically assigned** to users
+- ✅ **Database relationships enforced** with foreign keys
+- ✅ **Association queries working** in Rails console
+- ✅ **Migration challenges solved** with null handling
+
+---
+
 ## 🎯 What's Next
 
 ### Upcoming Topics
@@ -740,9 +853,10 @@ DELETE  /posts/:id           posts#destroy       Delete post
 8. ✅ **Forms & User Input** (Complete!)
 9. ✅ **Complete CRUD Application** (Full blog with Create, Read, Update, Delete!)
 10. ✅ **Form Handling & Validation** (Complete!)
-11. 🔄 **Active Record Associations** (Currently Learning)
+11. ✅ **Active Record Associations** (User-Post relationships working!)
+12. 🔄 **Authentication & Authorization** (Currently Learning)
 
-**Current Status:** COMPLETE CRUD BLOG MASTERED! 🎉 Moving to database relationships!
+**Current Status:** Multi-User Blog with Authors! 🎉 Moving to user login/signup system!
 
 **What You Can Build Right Now:**
 - **Interactive web applications** with user input forms
@@ -773,6 +887,10 @@ DELETE  /posts/:id           posts#destroy       Delete post
 - ✅ **Delete functionality with confirmation dialogs**
 - ✅ **Rails 8 modern syntax mastery**
 - ✅ **Full RESTful routing with all 7 actions**
+- ✅ **Active Record Associations mastery! User-Post relationships**
+- ✅ **Multi-user blog with author attribution**
+- ✅ **Database migration challenges solved (null constraint handling)**
+- ✅ **Association queries and relationship methods**
 
 ---
 

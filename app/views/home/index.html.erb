@@ -2,7 +2,24 @@
     <h1><%= @welcome_message %></h1>
     <p>Today is <%= @current_time %></p>
 
+    <!-- Authentication Links -->
+    <div style="margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 5px;">
+      <% if user_signed_in? %>
+        <p>Welcome back, <strong><%= current_user.name %></strong>!</p>
+        <%= link_to "My Profile", edit_user_registration_path, style: "color: #007cba; margin-right: 15px;" %>
+        <%= link_to "Logout", destroy_user_session_path, method: :delete, style: "color: #dc3545;" %>
+      <% else %>
+        <p>Join our blog community!</p>
+        <%= link_to "Sign Up", new_user_registration_path, style: "background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-right:
+  10px;" %>
+        <%= link_to "Login", new_user_session_path, style: "background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px;" %>
+      <% end %>
+    </div>
+
     <div style="margin-top: 30px;">
+      <a href="/posts" style="padding: 10px 20px; background: #007cba; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">
+        View All Posts
+      </a>
       <a href="/about" style="padding: 10px 20px; background: #007cba; color: white; text-decoration: none; border-radius: 5px;">
         Learn About Me
       </a>
