@@ -54,6 +54,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Fix Rails 8.1.1 and minitest compatibility issues
+  gem "minitest", "~> 5.20"
 end
 
 group :development do

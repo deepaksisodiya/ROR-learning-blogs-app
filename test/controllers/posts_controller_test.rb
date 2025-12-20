@@ -2,12 +2,18 @@ require "test_helper"
 
 class PostsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
-    get posts_index_url
+    get posts_url
     assert_response :success
   end
 
   test "should get show" do
-    get posts_show_url
+    # Create a test post first
+    post = Post.create!(
+      title: "Test Post",
+      content: "Test content",
+      published: true
+    )
+    get post_url(post)
     assert_response :success
   end
 end
