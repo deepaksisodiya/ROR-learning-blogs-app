@@ -824,6 +824,162 @@ You can now build:
 
 ---
 
+## ✅ Authentication & Authorization with Devise
+
+### What You Mastered
+
+**Authentication** verifies who users are (login), while **authorization** controls what they can do. You implemented a complete user authentication system using Devise, Rails' most popular authentication gem.
+
+### Devise Authentication System You Built
+
+#### 1. Devise Installation & Configuration
+```bash
+# Added Devise gem to Gemfile
+gem 'devise'
+
+# Generated Devise configuration
+rails generate devise:install
+
+# Generated Devise views for customization
+rails generate devise:views
+
+# Integrated Devise with existing User model
+rails generate devise User
+```
+
+#### 2. User Model Enhanced with Devise
+```ruby
+class User < ApplicationRecord
+  # Devise modules for authentication
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+
+  # Your existing associations and validations
+  has_many :posts, dependent: :destroy
+  validates :name, presence: true
+  validates :email, presence: true, uniqueness: true
+end
+```
+
+#### 3. Database Schema Updated
+```ruby
+# Migration added authentication fields to users table
+t.string   :encrypted_password, null: false, default: ""
+t.string   :reset_password_token
+t.datetime :reset_password_sent_at
+t.datetime :remember_created_at
+```
+
+#### 4. Custom Devise Forms with Name Field
+```erb
+<!-- Sign Up Form (app/views/devise/registrations/new.html.erb) -->
+<div class="field">
+  <%= f.label :name %><br />
+  <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+</div>
+
+<div class="field">
+  <%= f.label :email %><br />
+  <%= f.email_field :email, autocomplete: "email" %>
+</div>
+
+<div class="field">
+  <%= f.label :password %>
+  <%= f.password_field :password, autocomplete: "new-password" %>
+</div>
+```
+
+#### 5. Parameter Sanitization for Custom Fields
+```ruby
+# app/controllers/application_controller.rb
+class ApplicationController < ActionController::Base
+  before_action :configure_permitted_parameters, if: :devise_controller?
+
+  private
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
+  end
+end
+```
+
+#### 6. Route Protection & Authorization
+```ruby
+# app/controllers/posts_controller.rb
+class PostsController < ApplicationController
+  before_action :authenticate_user!, except: [:index, :show]  # Protect routes
+
+  def create
+    @post = Post.new(post_params)
+    @post.user = current_user  # Auto-assign to logged-in user
+    # ...
+  end
+end
+```
+
+#### 7. User Interface Integration
+```erb
+<!-- Navigation with authentication state -->
+<% if user_signed_in? %>
+  <p>Welcome back, <strong><%= current_user.name %></strong>!</p>
+  <%= link_to "My Profile", edit_user_registration_path %>
+  <%= link_to "Logout", destroy_user_session_path, method: :delete %>
+<% else %>
+  <%= link_to "Sign Up", new_user_registration_path %>
+  <%= link_to "Login", new_user_session_path %>
+<% end %>
+```
+
+### Key Authentication Concepts You Learned
+
+#### Devise Magic Methods
+- **`user_signed_in?`** - Check if user is logged in
+- **`current_user`** - Get the currently logged-in user object
+- **`authenticate_user!`** - Require login (redirect to login if not signed in)
+
+#### Route Protection Patterns
+- **Public routes** - `except: [:index, :show]` allows anyone to view
+- **Protected routes** - `before_action :authenticate_user!` requires login
+- **Auto-assignment** - `@post.user = current_user` connects content to users
+
+#### Session Management
+- **Registration** - Create new user accounts
+- **Login/Logout** - Manage user sessions securely
+- **Remember me** - Persistent login sessions
+- **Password reset** - Email-based password recovery
+
+#### Security Features Built-in
+- **Password encryption** - bcrypt hashing (never store plain passwords)
+- **CSRF protection** - Prevents cross-site request forgery
+- **Parameter filtering** - Strong parameters prevent mass assignment
+- **Session security** - Secure cookie-based sessions
+
+### Real-World Features You Can Now Build
+- **Multi-user applications** - Blogs, forums, social platforms
+- **Content management** - Only authors can edit their content
+- **User profiles** - Registration, login, profile editing
+- **Protected admin areas** - Admin-only functionality
+- **Role-based permissions** - Different user types with different access
+
+### Your Working Authentication Features
+- ✅ **User Registration** - Sign up with name, email, password
+- ✅ **Login/Logout** - Secure session management
+- ✅ **Profile Editing** - Users can update their information
+- ✅ **Route Protection** - Only logged-in users can create/edit posts
+- ✅ **User Attribution** - Posts automatically assigned to creators
+- ✅ **Navigation Updates** - UI changes based on login state
+- ✅ **Password Security** - Encrypted password storage
+- ✅ **Error Handling** - Proper validation and user feedback
+
+### Troubleshooting Skills You Gained
+- **Parameter sanitization** for custom fields
+- **Migration conflicts** with existing models
+- **Form customization** in Devise views
+- **Route debugging** and authentication flow understanding
+
+---
+
 ## 🎯 What's Next
 
 ### Upcoming Topics
@@ -854,18 +1010,21 @@ You can now build:
 9. ✅ **Complete CRUD Application** (Full blog with Create, Read, Update, Delete!)
 10. ✅ **Form Handling & Validation** (Complete!)
 11. ✅ **Active Record Associations** (User-Post relationships working!)
-12. 🔄 **Authentication & Authorization** (Currently Learning)
+12. ✅ **Authentication & Authorization** (Devise login/signup system working!)
+13. 🔄 **Rails Testing** (Currently Learning)
 
-**Current Status:** Multi-User Blog with Authors! 🎉 Moving to user login/signup system!
+**Current Status:** Secure Multi-User Blog with Authentication! 🎉 Moving to testing your Rails code!
 
 **What You Can Build Right Now:**
-- **Interactive web applications** with user input forms
-- **Database-driven blogs** with create and read functionality
-- **Multi-page Rails applications** with navigation
-- **Dynamic content** with ERB templates and real database data
-- **Secure form handling** with strong parameters
-- **Error handling and validation** for user input
-- **Complete MVC applications** connecting forms to database
+- **Complete Multi-User Applications** with full authentication
+- **Secure Blogs and Content Platforms** with user accounts
+- **Social Applications** with user registration and login
+- **Protected Admin Areas** with route-based authorization
+- **User-Generated Content Sites** where users own their content
+- **Community Platforms** with user profiles and content attribution
+- **Professional Web Applications** with session management and security
+- **E-commerce Sites** with user accounts and protected checkout
+- **Portfolio Platforms** where users can showcase their work
 
 **Recent Accomplishments:**
 - ✅ Created custom home page at root URL
@@ -891,6 +1050,11 @@ You can now build:
 - ✅ **Multi-user blog with author attribution**
 - ✅ **Database migration challenges solved (null constraint handling)**
 - ✅ **Association queries and relationship methods**
+- ✅ **COMPLETE DEVISE AUTHENTICATION! Sign up, login, logout working**
+- ✅ **Route protection and authorization**
+- ✅ **Custom Devise forms with name field**
+- ✅ **User session management and security**
+- ✅ **Auto-assignment of content to logged-in users**
 
 ---
 
