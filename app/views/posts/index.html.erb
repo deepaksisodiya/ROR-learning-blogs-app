@@ -1,0 +1,35 @@
+<div style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: Arial;">
+    <h1>My Blog Posts</h1>
+
+ <div style="margin-bottom: 30px;">
+    <%= link_to "Write New Post", new_post_path, style: "background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;" %>
+  </div>
+
+ 
+
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <div style="border: 1px solid #ddd; margin-bottom: 20px; padding: 20px; border-radius: 5px;">
+        <h2><%= link_to post.title, post_path(post), style: "text-decoration: none; color: #333;" %></h2>
+        <p style="color: #666; margin: 10px 0;"><em>Posted on <%= post.created_at.strftime("%B %d, %Y") %></em></p>
+        <p><%= truncate(post.content, length: 200) %></p>
+        <div style="margin-top: 15px;">
+    <%= link_to "Read More", post_path(post), style: "color: #007cba; margin-right: 15px;" %>
+    <%= link_to "Edit", edit_post_path(post), style: "color: #28a745; margin-right: 15px;" %>
+    <%= link_to "Delete", post_path(post), method: :delete,
+        confirm: "Are you sure?",
+        style: "color: #dc3545;" %>
+  </div>
+      </div>
+
+       
+    <% end %>
+  <% else %>
+    <p>No published posts yet.</p>
+  <% end %>
+
+
+    <div style="margin-top: 30px;">
+      <%= link_to "← Back to Home", root_path, style: "color: #007cba;" %>
+    </div>
+  </div>

@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Posts routes - RESTful style
+  resources :posts
+
   root "home#index"
   get "home/index"
 
