@@ -11,12 +11,17 @@ class PostsController < ApplicationController
     @post = Post.new
   end
 
-  def create
+   def create
     @post = Post.new(post_params)
+
+    # Only assign user if users exist
+    @post.user = User.first if User.any?
 
     if @post.save
       redirect_to @post, notice: "Post was successfully created!"
     else
+      # This will show what errors occurred
+      flash.now[:alert] = "Post could not be created: #{@post.errors.full_messages.join(', ')}"
       render :new
     end
   end
