@@ -1,6 +1,6 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-published_post
+published_post:
   title: "title of post"
   content: "content of the post"
   published: true
