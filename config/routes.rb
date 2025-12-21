@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
   # Posts routes - RESTful style
-  resources :posts
+
+  resources :posts do
+    resources :comments, only: [ :create, :destroy ]  # Add this line
+  end
 
   root "home#index"
   get "home/index"
