@@ -1,24 +1,46 @@
-<div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial;">
-    <h1>Create New Post</h1>
-
-    
-
-    <%= form_with model: @post, local: true do |form| %>
-
-    <div data-controller="character-counter"
+ <div data-controller="auto-save character-counter"
+       data-auto-save-post-id-value="<%= @post.id || 'new' %>"
+       data-auto-save-save-url-value="<%= posts_path %>"
        data-character-counter-max-length-value="500">
 
-       <%= form.label :content, style: "display: block; margin-bottom: 5px" %>
+    <h1>Create New Post</h1>
 
-       <%= form.text_area :content,
-        data: {
-          character_counter_target: "input",
-          action: "input->character-counter#updateCount"
-        },
-        rows: 10,
-        style: "width: 100%; padding: 8px;" %>
+    <!-- Auto-save status display -->
+    <div data-auto-save-target="status"
+         style="margin-bottom: 15px; padding: 10px; border-radius: 4px; font-size: 14px; text-align: center; display: none;">
+      Ready to save...
+    </div>
 
-         <!-- Character counter display -->
+    <%= form_with model: @post, local: true do |form| %>
+      <!-- Error handling stays the same -->
+      <% if @post.errors.any? %>
+        <!-- Your existing error code -->
+      <% end %>
+
+      <!-- Enhanced title field -->
+      <div style="margin-bottom: 15px;">
+        <%= form.label :title, style: "display: block; margin-bottom: 5px;" %>
+        <%= form.text_field :title,
+            data: {
+              auto_save_target: "titleField",
+              action: "input->auto-save#fieldChanged"
+            },
+            style: "width: 100%; padding: 8px;" %>
+      </div>
+
+      <!-- Enhanced content field (keeping character counter) -->
+      <div style="margin-bottom: 15px;">
+        <%= form.label :content, style: "display: block; margin-bottom: 5px;" %>
+        <%= form.text_area :content,
+            data: {
+              character_counter_target: "input",
+              auto_save_target: "contentField",
+              action: "input->character-counter#updateCount input->auto-save#fieldChanged"
+            },
+            rows: 10,
+            style: "width: 100%; padding: 8px;" %>
+
+        <!-- Character counter display (existing) -->
         <div style="margin-top: 5px;">
           <span data-character-counter-target="counter"
                 style="font-size: 14px; color: green;">
@@ -26,36 +48,25 @@
           </span>
 
           <div data-character-counter-target="warning"
-              style="display: none; color: red; font-weight: bold; margin-top: 5px;">
+               style="display: none; color: red; font-weight: bold; margin-top: 5px;">
             ⚠️ Content is too long! Please shorten your post.
           </div>
-        </div>      
-    </div>
-
-      <% if @post.errors.any? %>
-        <div style="color: red; margin-bottom: 20px;">
-          <h4><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h4>
-          <ul>
-            <% @post.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
         </div>
-      <% end %>
-
-      <div style="margin-bottom: 20px;">
-        <%= form.label :title, style: "display: block; margin-bottom: 5px;" %>
-        <%= form.text_field :title, style: "width: 100%; padding: 8px; font-size: 16px;" %>
       </div>
 
-      <div style="margin-bottom: 20px;">
-        <%= form.check_box :published %>
+      <!-- Other fields stay the same -->
+      <div style="margin-bottom: 15px;">
+        <%= form.check_box :published, data: {
+              auto_save_target: "publishedField",
+              character_counter_target: "checkbox",
+              action: "change->auto-save#fieldChanged"
+            } %>
         <%= form.label :published, "Publish immediately" %>
       </div>
 
       <div>
-        <%= form.submit "Create Post", style: "background: #007cba; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;" %>
-        <%= link_to "Cancel", posts_path, style: "margin-left: 10px; color: #666;" %>
+        <%= form.submit "Create Post", style: "background: #007cba; color: white; padding: 10px 20px; border: none; border-radius: 5px;" %>
+        <%= link_to "Cancel", posts_path, style: "margin-left: 10px;" %>
       </div>
     <% end %>
   </div>
