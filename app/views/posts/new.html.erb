@@ -1,7 +1,37 @@
 <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial;">
     <h1>Create New Post</h1>
 
+    
+
     <%= form_with model: @post, local: true do |form| %>
+
+    <div data-controller="character-counter"
+       data-character-counter-max-length-value="500">
+
+       <%= form.label :content, style: "display: block; margin-bottom: 5px" %>
+
+       <%= form.text_area :content,
+        data: {
+          character_counter_target: "input",
+          action: "input->character-counter#updateCount"
+        },
+        rows: 10,
+        style: "width: 100%; padding: 8px;" %>
+
+         <!-- Character counter display -->
+        <div style="margin-top: 5px;">
+          <span data-character-counter-target="counter"
+                style="font-size: 14px; color: green;">
+            500 characters remaining
+          </span>
+
+          <div data-character-counter-target="warning"
+              style="display: none; color: red; font-weight: bold; margin-top: 5px;">
+            ⚠️ Content is too long! Please shorten your post.
+          </div>
+        </div>      
+    </div>
+
       <% if @post.errors.any? %>
         <div style="color: red; margin-bottom: 20px;">
           <h4><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h4>
@@ -16,11 +46,6 @@
       <div style="margin-bottom: 20px;">
         <%= form.label :title, style: "display: block; margin-bottom: 5px;" %>
         <%= form.text_field :title, style: "width: 100%; padding: 8px; font-size: 16px;" %>
-      </div>
-
-      <div style="margin-bottom: 20px;">
-        <%= form.label :content, style: "display: block; margin-bottom: 5px;" %>
-        <%= form.text_area :content, rows: 10, style: "width: 100%; padding: 8px; font-size: 16px;" %>
       </div>
 
       <div style="margin-bottom: 20px;">
