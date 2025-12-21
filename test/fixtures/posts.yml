@@ -1,11 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
-  content: MyText
-  published: false
+published_post
+  title: "title of post"
+  content: "content of the post"
+  published: true
+  user: deepak
 
-two:
-  title: MyString
-  content: MyText
+draft_post:
+  title: "Work in Progress"
+  content: "This post is still being written..."
   published: false
+  user: jane
