@@ -69,3 +69,16 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+  # Add this line after your other gems, before the groups
+  gem "pg", "~> 1.1", group: :production
+
+  # Make sure SQLite3 is only for development/test
+  group :development, :test do
+    gem "sqlite3", ">= 2.1"
+    gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+    gem "bundler-audit", require: false
+    gem "brakeman", require: false
+    gem "rubocop-rails-omakase", require: false
+    gem "minitest", "~> 5.20"
+  end
