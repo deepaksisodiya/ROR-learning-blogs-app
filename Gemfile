@@ -71,7 +71,7 @@ group :test do
 end
 
   # Add this line after your other gems, before the groups
-  gem "pg", "~> 1.1", group: :production
+  gem "pg", "~> 1.6", group: :production
 
   # Make sure SQLite3 is only for development/test
   group :development, :test do
